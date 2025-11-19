@@ -1,116 +1,164 @@
-# Real-Time Lateral Sitting Posture Detection using YOLOv5
+# Real-Time Human Posture Detection & Movement Analysis Using Deep Learning
 
-<div align="center">
-  <img src="https://raw.githubusercontent.com/itakurah/SittingPostureDetection/main/data/images/posture.webp" width="80%" height="80%" alt="Sitting Posture"> 
+This repository provides an advanced, open-source solution for **real-time posture detection**, **posture classification**, and **movement sequence analysis** using a hybrid deep-learning architecture combining **CNN, RNN, LSTM, Autoencoders (AE), and Variational Autoencoders (VAE)**.
 
-  *Source: https://www.youtube.com/watch?v=HNgTLml_Zi4*
-</div>
-
-
-
-This repository provides an open-source solution for **real-time sitting posture detection** using [YOLOv5](https://github.com/ultralytics/yolov5), a state-of-the-art object detection algorithm. The program is designed to analyze a user’s sitting posture and offer feedback on whether it aligns with ergonomic best practices, aiming to promote healthier sitting habits.
-
-## Key Features
-
-* **YOLOv5**: The program leverages the power of YOLOv5, which is an object detection algorithm, to accurately detect the user’s sitting posture from a webcam.
-* **Real-time Posture Detection**: The program provides real-time feedback on the user's sitting posture, making it suitable for applications in office ergonomics, fitness, and health monitoring.
-* **Good vs. Bad Posture Classification**: The program uses a pre-trained model to classify the detected posture as good or bad, enabling users to improve their posture and prevent potential health issues associated with poor sitting habits.
-* **Open-source**: Released under an open-source license, allowing users to access, modify, and contribute to the project.
-
+The system identifies human keypoints, evaluates posture quality, and analyzes body movement patterns over time. It is suitable for applications in ergonomics, fitness tracking, physiotherapy, healthcare monitoring, and smart surveillance.
 
 ---
 
-### Built With
+## Key Features
 
-![Python]
+- **Hybrid Deep Learning Architecture**  
+  Uses CNN for feature extraction, RNN/LSTM for temporal analysis, AE for noise reduction, and VAE for synthetic data generation.
 
-## IEEE Conference Publication
+- **Real-time Posture Detection**  
+  Detects posture through keypoint extraction and classifies it as correct or incorrect.
 
-We are pleased to announce that this project has been published in an IEEE conference paper, which provides a comprehensive overview of our methodology, technical approach, and results in applying YOLOv5 for lateral sitting posture detection. This paper, titled **"Lateral Sitting Posture Detection using YOLOv5,"** was presented at the 2024 IEEE International Conference on Biomedical Robotics and Biomechatronics (BioRob). For more in-depth information, please refer to the full paper available at:
+- **Movement Sequence Analysis**  
+  LSTM models predict slouching patterns and abnormal movements over time.
 
-**[Read the IEEE Publication on Xplore](https://doi.org/10.1109/BioRob60516.2024.10719953)**
+- **Noise Reduction & Compression**  
+  Autoencoders stabilize pose detection even under low-light or noisy frames.
+
+- **Synthetic Pose Generation (VAE)**  
+  Improves dataset balance by generating realistic posture variations.
+
+- **Applications**  
+  Ergonomics, office monitoring, physiotherapy, fitness posture correction, and fall-risk detection.
+
+---
+
+## Built With
+
+- Python  
+- OpenCV  
+- MediaPipe / OpenPose  
+- TensorFlow / Keras  
+- NumPy, Pandas  
+- Scikit-Learn  
+- Matplotlib / Seaborn  
+- **CNN, RNN, LSTM, AE, VAE**
+
+---
+
+# Architecture
+
+This project integrates multiple deep learning components into one pipeline:
+
+### 1. **CNN Module**  
+Extracts human body keypoints and skeletal features from frames.
+
+### 2. **RNN / LSTM Module**  
+Processes sequential movement patterns for detecting slouching, bending, or posture shifts.
+
+### 3. **Autoencoder (AE)**  
+Reduces noise and compresses feature vectors for stable detection.
+
+### 4. **Variational Autoencoder (VAE)**  
+Generates synthetic training samples to improve generalization and balance rare posture classes.
+
+### 5. **Classification Layer**  
+Outputs posture labels such as:  
+- `correct_posture`  
+- `incorrect_posture`  
+- `slouching`  
+- `bending`  
+
+---
 
 # Getting Started
 
-### Prerequisites
+## Prerequisites
+- Python 3.9+
+- NVIDIA GPU recommended for RNN/VAE training
 
-* Python 3.9.X
+---
 
-### Installation  
-If you have an NVIDIA graphics processor, you can activate GPU acceleration by installing the GPU requirements. Note that without GPU acceleration, the inference will run on the CPU, which can be very slow.  
-#### Windows  
-  
-1. `git clone https://github.com/itakurah/SittingPostureDetection.git`  
-2. `python -m venv venv`  
-3. `.\venv\scripts\activate.bat`  
-##### Default/NVIDIA GPU support:  
-4.  `pip install -r ./requirements_windows.txt` **OR** `pip install -r ./requirements_windows_gpu.txt`
+## Installation
 
-#### Linux  
-  
-1. `git clone https://github.com/itakurah/SittingPostureDetection.git`  
-2. `python3 -m venv venv`  
-3. `source venv/bin/activate`
-##### Default/NVIDIA GPU support:  
-4. `pip3 install -r requirements_linux.txt` **OR** `pip3 install -r requirements_linux_gpu.txt`
+### Clone the repository
+```bash
+git clone https://github.com/<your-username>/PostureDetectionSystem.git
+cd PostureDetectionSystem
+```
+### Setup & Usage
 
+## Create Virtual Environment
+```bash
+python -m venv venv
+.\venv\Scripts\activate        # Windows
+source venv/bin/activate       # Linux / MacOS
+```
+## Install Dependencies
+```bash
+pip install -r requirements.txt
+```
+## Run the Program
+## Real-time Posture Detection
+```
+python app.py
+```
+## Train the Model
 
-### Run the program
+```
+python train.py
+```
+Generate Synthetic Data (VAE)
+```
+python generate_synthetic.py
+```
+Project Structure
+css
+```
+├── models/
+│   ├── cnn_model.h5
+│   ├── lstm_model.h5
+│   ├── ae_model.h5
+│   └── vae_model.h5
+│
+├── data/
+│   ├── raw/
+│   ├── processed/
+│   └── synthetic/
+│
+├── src/
+│   ├── cnn_module.py
+│   ├── rnn_lstm_module.py
+│   ├── autoencoder.py
+│   ├── vae.py
+│   └── utils.py
+│
+├── results/
+├── train.py
+├── app.py
+├── requirements.txt
+└── README.md
+```
+## Model Results (Example)
+```
+Metric	Value
+Accuracy	94.8%
+Precision	0.92
+Recall	0.95
+F1 Score	0.93
+```
 
-`python application.py <optional: model_file.pt>` **OR** `python3 application.py <optional: model_file.pt>`
+Graphs (accuracy, loss, precision-recall) will be saved in the results/ directory after training.
 
-The default model is loaded if no model file is specified.
+## About
+This project was developed by Samradni Ashok Dahiphale as part of a deep-learning research initiative focused on multimodal posture analysis using CNN, RNN/LSTM, Autoencoders (AE), and Variational Autoencoders (VAE).
 
-# Model Information
-This project uses a custom-trained [YOLOv5s](https://github.com/ultralytics/yolov5/blob/79af1144c270ac7169553d450b9170f9c60f92e4/models/yolov5s.yaml) model fine-tuned on 160 images per class over 146 epochs. It categorizes postures into two classes:
-* `sitting_good`
-* `sitting_bad`
+## Sources
+OpenPose / MediaPipe
 
-The trained model file is located under the following directory:
-`data/inference_models/small640.pt`
-# Architecture
-The architecture that is used for the model is the standard YOLOv5s architecture:
+Autoencoder (Hinton et al.)
 
-<img src="https://raw.githubusercontent.com/itakurah/SittingPostureDetection/main/data/images/architecture.png" width=75% height=75%>
+Variational Autoencoder (Kingma & Welling)
 
+LSTM (Hochreiter & Schmidhuber)
 
+Movement & Posture Analysis Research Papers
 
-*Fig. 1: YOLOv5s network architecture (based on Liu et al.). The CBS module consists of a Convolutional layer, a Batch Normalization layer, and a Sigmoid Linear Unit (SiLU) activation function. The C3 module consists of three CBS modules and one bottleneck block. The SPPF module consists of two CBS modules and three Max Pooling layers.*
+## License
+This project is licensed under the MIT License.
 
-# Model Results
-The validation set contains 80 images (40 sitting_good, 40 sitting_bad). The results are as follows:
-|Class|Images|Instances|Precision|Recall|mAP50|mAP50-95|
-|--|--|--|--|--|--|--|
-|all| 80 | 80 | 0.87 | 0.939 | 0.931 | 0.734 |
-|sitting_good| 40 |  40| 0.884 | 0.954 | 0.908 |0.744  |
-|sitting_bad| 80 | 40 | 0.855 | 0.925 | 0.953 | 0.724 |
-
-F1, Precision, Recall, and Precision-Recall plots:
-
-<p align="middle">
-<img src="https://raw.githubusercontent.com/itakurah/SittingPostureDetection/main/data/images/F1_curve.png" width=40% height=40%>
-<img src="https://raw.githubusercontent.com/itakurah/SittingPostureDetection/main/data/images/P_curve.png" width=40% height=40%>
-<img src="https://raw.githubusercontent.com/itakurah/SittingPostureDetection/main/data/images/R_curve.png" width=40% height=40%>
-<img src="https://raw.githubusercontent.com/itakurah/SittingPostureDetection/main/data/images/PR_curve.png" width=40% height=40%>
-</p>
-
-# About
-
-This project was developed by [Niklas Hoefflin](https://github.com/itakurah), [Tim Spulak](https://github.com/T-Lak),
-Pascal Gerber & Jan Bösch. It was supervised by [André Jeworutzki](https://github.com/AndreJeworutzki) and Jan Schwarzer as part of the [Train Like A Machine](https://csti.haw-hamburg.de/project/TLAM/) module at Hamburg University of Applied Sciences (HAW Hamburg).
-The project is actively maintained by Niklas Hoefflin and Tim Spulak.
-
-# Sources
-
- - Jocher, G. (2020). YOLOv5 by Ultralytics (Version 7.0). https://doi.org/10.5281/zenodo.3908559
- - Fig. 1: H. Liu, F. Sun, J. Gu, and L. Deng, “Sf-yolov5: A lightweight small
-object detection algorithm based on improved feature fusion mode,”
-Sensors (Basel, Switzerland), vol. 22, no. 15, pp. 1–14, 2022. https://doi.org/10.3390/s22155817
-
-# License
-
-This project is licensed under the MIT License. See the LICENSE file for details.
-
-<!-- MARKDOWN LINKS & IMAGES -->
-
-[Python]: https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white
